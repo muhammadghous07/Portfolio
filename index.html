@@ -211,15 +211,17 @@
 
     .hero-name {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+      font-size: clamp(2rem, 3.5vw, 3.6rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.03em;
       margin-bottom: 0.5rem;
       opacity: 0;
       animation: fadeUp 0.7s 0.35s forwards;
+      /* Never split a word mid-character */
       word-break: keep-all;
       overflow-wrap: normal;
+      hyphens: none;
     }
 
     .hero-name span { color: var(--accent); }
@@ -886,7 +888,7 @@
       .float-badge { display: none; }
 
       .hero-tag  { font-size: 0.72rem; letter-spacing: 0.1em; }
-      .hero-name { font-size: clamp(2rem, 8vw, 3rem); word-break: keep-all; }
+      .hero-name { font-size: clamp(2rem, 7vw, 3rem); word-break: keep-all; hyphens: none; }
       .hero-desc { margin: 0 auto 2rem; max-width: 100%; }
       .hero-btns { justify-content: center; gap: 0.75rem; }
 
@@ -932,10 +934,15 @@
 
       .avatar-ring { width: 170px; height: 170px; }
 
+      /* Muhammad = 8 chars in Syne 800.
+         At 8.5vw on 360px → 30.6px/char × 8 = 245px  ✓
+         At 8.5vw on 414px → 35.2px/char × 8 = 282px  ✓
+         At 8.5vw on 640px → 54.4px → clamped at 2.4rem = 38px × 8 = 308px  ✓ */
       .hero-name {
-        font-size: clamp(1.8rem, 11vw, 2.8rem);
+        font-size: clamp(1.6rem, 8.5vw, 2.4rem);
         word-break: keep-all;
         overflow-wrap: normal;
+        hyphens: none;
       }
 
       .hero-title { font-size: 0.85rem; }
@@ -1001,7 +1008,7 @@
 
       .avatar-ring { width: 145px; height: 145px; }
 
-      .hero-name  { font-size: clamp(1.6rem, 10vw, 2.2rem); word-break: keep-all; }
+      .hero-name  { font-size: clamp(1.4rem, 8vw, 1.9rem); word-break: keep-all; hyphens: none; }
       .hero-title { font-size: 0.8rem; }
       .hero-desc  { font-size: 0.88rem; }
 
@@ -1018,6 +1025,14 @@
       .resume-card   { padding: 1.15rem; }
       .contact-link-icon { width: 32px; height: 32px; font-size: 0.9rem; }
       footer { padding: 1.15rem 1rem; }
+    }
+
+    /* Galaxy Z Fold 5 inner screen (344px) and any ultra-narrow phone */
+    @media (max-width: 360px) {
+      .hero-name { font-size: clamp(1.25rem, 7.5vw, 1.6rem); hyphens: none; }
+      .avatar-ring { width: 130px; height: 130px; }
+      #hero { padding: 5rem 0.85rem 2rem; }
+      section { padding: 2.5rem 0.85rem; }
     }
   </style>
 </head>
@@ -1060,7 +1075,7 @@
     <!-- text column -->
     <div class="hero-content">
       <div class="hero-tag">🤖 AI Engineer · Karachi, Pakistan</div>
-      <h1 class="hero-name">Muhammad<br><span>Ghous</span></h1>
+      <h1 class="hero-name"><span style="display:block;white-space:nowrap;">Muhammad</span><span style="display:block;white-space:nowrap;color:var(--accent);">Ghous</span></h1>
       <div class="hero-title">Bachelor of Science in Artificial Intelligence</div>
       <p class="hero-desc">
         I'm an AI Engineer driven by a passion for crafting intelligent, next-generation solutions powered by
